@@ -1,0 +1,29 @@
+use client;
+import { useEffect, useState } from react;
+import { supabase } from ......libsupabase;
+
+export default function SupplierDashboard() {
+  const [rfqs, setRfqs] = useState([]);
+  const supplier_id = localStorage.getItem(supplier_id);
+
+  useEffect(() = {
+    const fetchRFQs = async () = {
+      const { data } = await supabase.from(rfqs).select().eq(supplier_id, supplier_id);
+      setRfqs(data  []);
+    };
+    fetchRFQs();
+  }, [supplier_id]);
+
+  return (
+    div
+      h1Supplier Dashboardh1
+      h2Received RFQsh2
+      {rfqs.map((r) = (
+        div key={r.id}
+          p{r.product} - {r.quantity}p
+          pDestination {r.destination}p
+        div
+      ))}
+    div
+  );
+}
